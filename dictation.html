@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思听写</title>
+<style>
+:root{--ink:#1f303f;--muted:#556671;--blue:#206cab;--line:#d5dfe2}
+*{box-sizing:border-box}
+body{margin:0;min-width:1000px;background:#f6f9fc;color:var(--ink);font:16px/1.6 "DM Sans","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(1120px,92vw);min-width:920px;margin:clamp(28px,7vh,76px) auto}
+.mast,header,.row{display:flex;align-items:center;gap:16px}.mast,header{justify-content:space-between}
+.mast{margin-bottom:24px}.mast h1{display:flex;align-items:center;gap:14px;margin:0;font-size:28px;letter-spacing:.04em}
+.mark{display:flex;align-items:center;justify-content:center;gap:3px;background:var(--blue);width:40px;height:40px;border-radius:13px}
+.mark i{width:3px;height:12px;background:#fff0c5;border-radius:4px}.mark i:nth-child(2){height:23px}.mark i:nth-child(3){height:17px}
+.mast label{font-size:14px;color:var(--muted)}select,input,button{font:inherit;color:inherit}
+select,input[type=number]{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+select,button{cursor:pointer}button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 18px}
+button:hover{border-color:#7996a3;background:#f1f6f7}
+section{background:#fffefa;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 16px 42px -32px #1e415466}
+#settings{display:grid;grid-template-columns:38% 62%}
+aside{position:relative;overflow:hidden;background:linear-gradient(145deg,#daf3ff,#8ecbfb 75%);color:#153d60;padding:36px 38px;isolation:isolate}
+aside strong{display:block;font:normal 88px/1.13 Georgia,serif;font-variant-numeric:lining-nums}aside small{font-size:15px}
+.record{position:absolute;z-index:-1;bottom:-104px;right:-73px;width:370px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 4px,#c6e2e726 5px,transparent 6px),conic-gradient(from 35deg,#245c94,#85bde9,#336d9e,#7fb5e4,#245c94);box-shadow:0 0 0 2px #417bae,0 14px 30px #3267a038}
+.record:after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#8ecbfb 0 5%,#ffdb91 6% 55%,#edb468 57% 58%,#ffdb91 60%)}
+.controls,#session,#result{padding:36px 44px}
+h2{margin:0 0 24px;font-size:27px;letter-spacing:.02em}
+fieldset{margin:0 0 22px;padding:0;border:none}legend,#writing label{margin-bottom:8px;color:var(--muted);font-weight:600;font-size:14px}
+.order-options{position:relative}
+.order-options legend{height:30px;line-height:30px}
+#amountLabel{position:absolute;right:0;bottom:calc(100% + 8px);height:30px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+#amountLabel input{width:5em;height:30px;margin:0;padding:2px 8px}
+.choices{display:flex;gap:4px;background:#eaf3fb;padding:4px;border-radius:10px}
+.choices label{position:relative;flex:1;text-align:center;cursor:pointer}
+.choices input{position:absolute;opacity:0}
+.choices span{display:block;border-radius:7px;padding:8px;color:var(--muted)}
+.choices input:checked+span{background:#fff;color:var(--blue);font-weight:650;box-shadow:0 1px 5px #28495724}
+:focus-visible,.choices input:focus-visible+span{outline:3px solid #467d99;outline-offset:2px}
+.detail{margin-top:12px;font-size:15px;color:var(--muted)}
+input[type=number]{width:5em;margin:0 5px}#topic{width:100%}
+.scope-detail{display:grid;align-items:center;height:42px}
+.scope-detail input,.scope-detail select{height:42px}
+#pages,#pages label{display:inline-flex;align-items:center}
+.primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:650}.primary:hover{background:#185b96;color:white}
+#start{width:100%;margin-top:4px}.primary:disabled{opacity:.45;cursor:default}
+progress{display:block;width:100%;height:6px;accent-color:var(--blue);margin:18px 0 26px}
+#replay{background:#e0f3ff;border-color:#add5ee;color:#195c86}
+.practice-controls{display:grid;justify-items:start;gap:12px}
+#readingDefault{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--muted);font-size:14px}
+#readingDefault label{cursor:pointer}
+#readingDefault input{accent-color:var(--blue)}
+#practiceText h2{margin:16px 0 0}
+#practiceText p{margin:8px 0 0}
+#practice{width:100%}
+#practice{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#practiceText{order:-1;width:100%}
+#practiceText h2,#practiceText p{position:relative}
+#practiceText [data-full]::before{content:attr(data-full);visibility:hidden;display:block}
+#practiceText [data-full]>span{position:absolute;inset:0}
+#hintButton:disabled{visibility:hidden}
+#writing{margin-top:22px}#answer{display:block;width:100%;margin:8px 0 18px;border:0;border-bottom:2px solid #849ba6;padding:12px 4px;background:transparent;font:26px/1.5 Georgia,"Microsoft YaHei",serif}
+#writing[data-result="correct"]{--signal:#176444;--wash:#e8f6ed}
+#writing[data-result="wrong"]{--signal:#a52c3c;--wash:#fff0ef}
+#writing[data-result] #answer{border-color:var(--signal)}
+#feedback{margin:0}
+#writing[data-result] #feedback{margin:-6px 0 18px;padding:14px 20px;background:var(--wash);color:var(--signal);border-left:5px solid var(--signal);border-radius:8px}
+#feedback strong{display:block;font-size:21px}
+#feedback b{font-size:20px;overflow-wrap:anywhere}
+#feedback span{margin-left:12px;color:var(--ink)}
+#errors{max-height:38vh;overflow:auto;padding-left:24px}#errors li{padding:5px}#summary{font-size:21px}
+[hidden]{display:none!important}
+.shortcuts{display:flex;gap:20px;font-size:14px;color:var(--muted);margin:20px 0 0}
+kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-radius:5px;padding:1px 6px;color:var(--ink)}
+@media (max-width:999px){
+  body,main{min-width:0}
+  main{width:min(700px,calc(100% - 24px));margin:18px auto 32px}
+  .mast{flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .mast h1{font-size:21px;gap:8px}
+  .mark{width:32px;height:32px;border-radius:10px}
+  #settings{grid-template-columns:minmax(0,1fr)}
+  aside{display:flex;align-items:center;gap:14px;padding:14px 20px}
+  aside strong{font-size:38px}.record{width:115px;right:-28px;bottom:-54px}
+  .controls,#session,#result{padding:20px 16px}
+  h2{font-size:22px;margin-bottom:16px}
+  fieldset,.choices label{min-width:0}
+  .choices{gap:2px}.choices span{font-size:15px;padding:10px 1px}
+  button,select,.choices span{min-height:44px}
+  input[type=number],select{font-size:16px}
+  .scope-detail,.scope-detail input,.scope-detail select{height:44px}
+  .order-options legend,#amountLabel,#amountLabel input{height:44px;line-height:normal}
+  .order-options legend{line-height:44px}
+  #readingDefault,.row,.shortcuts{flex-wrap:wrap}
+  #readingDefault{gap:0 14px}#readingDefault strong{width:100%}
+  #readingDefault label{display:flex;align-items:center;min-height:44px}
+  .practice-controls{grid-template-columns:minmax(0,1fr)}
+  #practiceText,#errors{overflow-wrap:anywhere}
+  #session header{gap:8px}#back{flex-shrink:0}
+  #action{width:100%}
+}
+.word-nav{display:flex;gap:10px;margin-bottom:16px}
+#player{flex-wrap:wrap;margin-bottom:16px}
+@media(max-width:480px){.choices:has(input[name="mode"]){display:grid;grid-template-columns:1fr 1fr}}
+@media (hover:none) and (pointer:coarse){.shortcuts{display:none}}
+</style>
+<style>
+#wordReview{width:min(420px,92vw);border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);background:#fffefa}
+#wordReview::backdrop{background:#153d605c}
+#wordReview h2{margin:14px 0 4px;overflow-wrap:anywhere}
+#wordReview .row{flex-wrap:wrap;gap:8px;margin-top:14px}
+</style>
+<main>
+<div class="mast"><h1><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>雅思听力单词听写</h1><label>播放速度　<select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
+<section id="setup"><form id="settings">
+<aside><small>范围内可听写词条</small><strong id="available" aria-live="polite"></strong><div class="record" aria-hidden="true"></div></aside>
+<div class="controls"><h2>听写与练习</h2>
+<fieldset><legend>学习模式</legend><div class="choices">
+<label><input name="mode" type="radio" value="test" checked><span>听写测试</span></label>
+<label><input name="mode" type="radio" value="read"><span>跟读记词</span></label>
+<label><input name="mode" type="radio" value="hint"><span>提示拼写</span></label>
+<label><input name="mode" type="radio" value="listen"><span>自由播放</span></label></div></fieldset>
+<fieldset><legend>词汇范围</legend><div class="choices">
+<label><input type="radio" name="scope" value="pages" checked><span>按页码</span></label>
+<label><input type="radio" name="scope" value="topic"><span>按章节</span></label></div>
+<div class="detail scope-detail"><span id="pages"><label>第<input id="first" type="number" min="1" max="77" value="1" required aria-label="起始页"></label>至<label><input id="last" type="number" min="1" max="77" value="3" required aria-label="结束页">页</label></span>
+<select id="topic" aria-label="章节" hidden></select></div></fieldset>
+<fieldset class="order-options"><legend>出题方式</legend><div style="position:relative">
+<label id="amountLabel" hidden>抽取<input type="number" min="1" value="10" id="amount" required>条</label>
+<div class="choices">
+<label><input name="order" type="radio" value="ordered" checked><span>按原顺序</span></label>
+<label><input name="order" type="radio" value="shuffle"><span>全部打乱</span></label>
+<label><input name="order" type="radio" value="sample"><span>随机抽取</span></label></div>
+</div></fieldset>
+<button class="primary" id="start">开始听写　→</button></div></form></section>
+<section id="session" hidden><header><strong id="progressLabel"></strong><button id="back">结束本轮</button></header><progress id="progress"></progress>
+<div id="readingDefault" role="group" aria-labelledby="readingDefaultLabel" hidden>
+<strong id="readingDefaultLabel">每个新词默认显示</strong>
+<label><input type="checkbox" id="showEnglish"> 英文</label>
+<label><input type="checkbox" id="showMeaning"> 中文释义</label>
+</div>
+<p id="audioStatus" role="status"></p>
+<div id="player" class="row" hidden><button id="pause">暂停</button><label>词间间隔 <input id="gap" type="number" min="0" step="0.5" value="5"> 秒</label><span id="playerState" role="status"></span></div>
+<button id="chooseAudio" hidden>选择 audio_split 文件夹</button>
+<input id="audioFolder" type="file" webkitdirectory multiple hidden>
+<div class="word-nav"><button id="previousWord">← 上一个词</button><button id="nextWord">下一个词 →</button></div>
+<div class="practice-controls"><button id="replay">▶ 重播音频</button>
+<div id="practice" hidden><button id="hintButton"></button><div id="practiceText"><h2><span id="practiceWord"></span></h2><p><span id="practiceMeaning"></span></p></div></div></div>
+<p id="shortcuts" class="shortcuts" hidden><span><kbd>←</kbd> 上一词</span><span><kbd>→</kbd> 下一词</span><span><kbd>↑</kbd> 重播</span><span><kbd>↓</kbd> <span id="downHint"></span></span><span><kbd>Enter</kbd> <span id="enterHint"></span></span></p>
+
+<form id="writing"><label id="answerLabel" for="answer">英文拼写</label><input id="answer" aria-label="英文拼写" placeholder="输入听到的英文" autocomplete="off" autocapitalize="none" spellcheck="false">
+<div id="feedback" role="status" aria-atomic="true"></div>
+<button class="primary" id="action">提交答案</button></form></section>
+<section id="result" hidden><h2>本轮结果</h2><p id="summary"></p><ul id="errors"></ul><div class="row"><button id="retry" class="primary">重新听写错词</button><button id="reset">重新选择范围</button></div></section>
+<dialog id="wordReview" aria-labelledby="reviewTitle"><strong id="reviewTitle"></strong>
+<h2 id="reviewEnglish"></h2><p id="reviewMeaning"></p><p id="reviewStatus" role="status"></p>
+<button id="reviewReplay">▶ 重播音频</button>
+<div class="row"><button id="reviewPrevious">← 上一个词</button><button id="reviewNext">下一个词 →</button><button class="primary" id="resume">返回当前词</button></div></dialog>
+</main>
+<script src="dictation-data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const audio = new Audio();
+const modes = {test:'听写测试', read:'跟读记词', hint:'提示拼写',listen:'自由播放'};
+let paused = false, gapTimer, remaining = null, deadline;
+function waitForNext() {
+  clearTimeout(gapTimer);
+  deadline = performance.now() + remaining;
+  gapTimer = setTimeout(advance, remaining);
+  $('playerState').textContent = '等待下一词';
+}
+audio.onended = () => {
+  if (mode !== 'listen' || $('session').hidden || !audio.ended) return;
+  if (position === queue.length - 1) { advance(); return; }
+  remaining = ($('gap').value && $('gap').validity.valid ? $('gap').valueAsNumber : 5) * 1000;
+  if (!paused) waitForNext();
+};
+$('gap').oninput = () => {
+  if ($('gap').value === '' || !$('gap').validity.valid || remaining === null) return;
+  remaining = $('gap').valueAsNumber * 1000;
+  if (!paused) waitForNext();
+};
+$('gap').onchange = () => {
+  if (!$('gap').value || !$('gap').validity.valid) $('gap').value = 5;
+  $('gap').oninput();
+};
+$('pause').onclick = () => {
+  paused = !paused;
+  $('pause').textContent = paused ? '继续播放' : '暂停';
+  if (paused) {
+    playback++;
+    audio.pause();
+    clearTimeout(gapTimer);
+    if (remaining !== null) remaining = Math.max(0, deadline - performance.now());
+    $('playerState').textContent = '已暂停';
+  } else if (remaining !== null) waitForNext();
+  else play(false);
+};
+let mode, hints, skipped;
+let localAudio = new Map(), objectUrl;
+let queue = [], position = 0, judged, mistakes, correct, playback = 0;
+for (const name of new Set(vocabulary.map(word => word.topic))) $('topic').add(new Option(name.replace(/^\d+_/, ''), name));
+function pool() {
+  return vocabulary.filter(word => !word.silent && ($('settings').elements.scope.value === 'topic'
+    ? word.topic === $('topic').value : word.page >= $('first').valueAsNumber && word.page <= $('last').valueAsNumber));
+}
+function configure() {
+  const pages = $('settings').elements.scope.value === 'pages', sample = $('settings').elements.order.value === 'sample';
+  $('pages').hidden = !pages;
+  $('first').disabled = $('last').disabled = !pages;
+  $('topic').hidden = pages;
+  $('amountLabel').hidden = $('amount').disabled = !sample;
+  const total = pool().length;
+  $('amount').max = total;
+  $('available').textContent = total;
+  $('start').disabled = !total;
+  $('start').textContent = '开始' + modes[$('settings').elements.mode.value] + '　→';
+}
+$('settings').oninput = configure;
+configure();
+$('settings').onsubmit = event => {
+  event.preventDefault();
+  let words = pool();
+  if ($('settings').elements.order.value !== 'ordered') {
+    for (let i = words.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [words[i], words[j]] = [words[j], words[i]];
+    }
+  }
+  if ($('settings').elements.order.value === 'sample') words = words.slice(0, $('amount').valueAsNumber);
+  begin(words);
+};
+function begin(words, selectedMode = $('settings').elements.mode.value) {
+  paused = false;
+  mode = selectedMode;
+  skipped = 0;
+  queue = words.slice(); position = correct = 0; mistakes = new Set();
+  $('setup').hidden = $('result').hidden = true;
+  $('session').hidden = false;
+  showWord();
+}
+async function play(restart = true) {
+  const request = ++playback;
+  const reviewing = $('wordReview').open;
+  const status = $(reviewing ? 'reviewStatus' : 'audioStatus');
+  status.textContent = '';
+  $('chooseAudio').hidden = true;
+  if (mode === 'listen') {
+    clearTimeout(gapTimer);
+    remaining = null;
+    paused = false;
+    $('pause').textContent = '暂停';
+    $('playerState').textContent = '正在播放';
+  }
+  if (restart) audio.currentTime = 0;
+  audio.playbackRate = Number($('speed').value);
+  try { await audio.play(); } catch (error) {
+    if (request !== playback) return;
+    if (mode === 'listen') {
+      paused = true;
+      $('pause').textContent = '继续播放';
+      $('playerState').textContent = '';
+    }
+    if (error.name === 'NotAllowedError') {
+      status.textContent = '浏览器限制了播放，请点击「重播音频」。';
+    } else if (reviewing) {
+      status.textContent = '无法播放这段录音，请检查本地音频。';
+    } else {
+      $('audioStatus').textContent = '当前环境无法播放这段录音。请选择项目中的 source/audio_split 文件夹，直接读取本地录音。';
+      $('chooseAudio').hidden = false;
+    }
+  }
+}
+$('chooseAudio').onclick = () => $('audioFolder').click();
+$('audioFolder').onchange = () => {
+  const files = new Map();
+  for (const file of $('audioFolder').files) {
+    if (/\.mp3$/i.test(file.name)) files.set(file.webkitRelativePath.split('/').slice(-2).join('/'), file);
+  }
+  const word = queue[position];
+  if (!files.has(word.topic + '/' + word.file)) {
+    $('audioStatus').textContent = '所选目录中找不到本题录音，请选择完整的 audio_split 文件夹。';
+  } else {
+    localAudio = files;
+    loadRecording(word);
+    play();
+  }
+  $('audioFolder').value = '';
+};
+function loadRecording(word) {
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  const file = localAudio.get(word.topic + '/' + word.file);
+  objectUrl = file ? URL.createObjectURL(file) : null;
+  audio.src = objectUrl || 'source/audio_split/' + encodeURIComponent(word.topic) + '/' + encodeURIComponent(word.file);
+}
+$('replay').onclick = play;
+$('speed').onchange = () => audio.playbackRate = Number($('speed').value);
+function showWord() {
+  clearTimeout(gapTimer);
+  remaining = null;
+  const word = queue[position];
+  $('previousWord').disabled = position === 0;
+  judged = false;
+  $('progressLabel').textContent = modes[mode] + '　' + (position + 1) + ' / ' + queue.length;
+  $('progress').max = queue.length; $('progress').value = position + 1;
+  $('feedback').textContent = $('answer').value = '';
+  delete $('writing').dataset.result;
+  $('answer').readOnly = false;
+  const reading = mode === 'read';
+  const listening = mode === 'listen';
+  $('player').hidden = !listening;
+  $('hintButton').hidden = listening;
+  $('readingDefault').hidden = !reading;
+  hints = 0;
+  $('practice').hidden = mode === 'test';
+  $('shortcuts').hidden = mode === 'test' || listening;
+  $('nextWord').disabled = mode === 'test';
+  $('downHint').textContent = reading ? '切换显隐' : '中文 / 字母提示';
+  $('enterHint').textContent = reading ? '下一词' : '提交 / 继续';
+  $('writing').hidden = reading || listening;
+  $('answer').hidden = $('answerLabel').hidden = reading;
+  $('practiceWord').parentElement.dataset.full = word.en;
+  $('practiceMeaning').parentElement.dataset.full = word.zh;
+  $('practiceWord').textContent = reading || listening ? word.en : '';
+  $('practiceMeaning').textContent = reading || listening ? word.zh : '';
+  $('hintButton').disabled = false;
+  if (reading) showReadingText();
+  else {
+    $('practiceWord').hidden = $('practiceMeaning').hidden = false;
+    $('hintButton').textContent = '看中文提示';
+  }
+  $('action').textContent = reading ? '下一个词' : '提交答案';
+  loadRecording(word);
+  if (!listening || !paused) play();
+  if (!listening) $(reading ? 'nextWord' : 'answer').focus();
+}
+function showReadingText(temporary = false) {
+  const english = $('showEnglish').checked, meaning = $('showMeaning').checked;
+  const revealBoth = !(english && meaning);
+  $('practiceWord').hidden = !(temporary ? revealBoth : english);
+  $('practiceMeaning').hidden = !(temporary ? revealBoth : meaning);
+  $('hintButton').textContent = temporary ? '恢复默认显示' : revealBoth ? '显示英文和释义' : '隐藏英文和释义';
+}
+$('readingDefault').onchange = () => showReadingText();
+$('hintButton').onclick = () => {
+  const word = queue[position];
+  if (mode === 'read') {
+    const atDefault = $('practiceWord').hidden !== $('showEnglish').checked &&
+      $('practiceMeaning').hidden !== $('showMeaning').checked;
+    showReadingText(atDefault);
+    return;
+  }
+  if (hints) revealLetter();
+  else {
+    hints++;
+    $('practiceMeaning').textContent = word.zh;
+    $('hintButton').textContent = '显示首字母';
+  }
+  $('answer').focus();
+};
+function revealLetter() {
+  const word = queue[position];
+  const prefix = $('practiceWord').textContent;
+  if (prefix === word.en || judged) return;
+  const next = word.en.slice(prefix.length).match(/^[^a-z]*[a-z]/i);
+  $('practiceWord').textContent = next ? prefix + next[0] : word.en;
+  const full = $('practiceWord').textContent === word.en;
+  hints++;
+  $('practiceMeaning').textContent = word.zh;
+  $('hintButton').textContent = '再显示一个字母';
+  $('hintButton').disabled = full;
+}
+function advance() {
+  if (++position === queue.length) finish(); else showWord();
+}
+function nextPracticeWord() {
+  if (mode === 'hint' && !judged) skipped++;
+  advance();
+}
+$('nextWord').onclick = nextPracticeWord;
+let reviewIndex;
+function reviewWord(index) {
+  reviewIndex = index;
+  const word = queue[index];
+  $('reviewTitle').textContent = '回看　第 ' + (index + 1) + ' / ' + queue.length + ' 词';
+  $('reviewEnglish').textContent = word.en;
+  $('reviewMeaning').textContent = word.zh;
+  $('reviewPrevious').disabled = index === 0;
+  loadRecording(word);
+  play();
+}
+$('previousWord').onclick = () => {
+  if (mode === 'read' || mode === 'listen') {
+    position--;
+    showWord();
+    return;
+  }
+  $('wordReview').showModal();
+  reviewWord(position - 1);
+};
+$('reviewPrevious').onclick = () => reviewWord(reviewIndex - 1);
+$('reviewNext').onclick = () => {
+  if (reviewIndex + 1 === position) $('wordReview').close();
+  else reviewWord(reviewIndex + 1);
+};
+$('reviewReplay').onclick = play;
+$('resume').onclick = () => $('wordReview').close();
+$('wordReview').onclose = () => {
+  loadRecording(queue[position]);
+  play();
+};
+document.addEventListener('keydown', event => {
+  if ($('session').hidden || mode === 'test' || mode === 'listen' || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('select')) return;
+  if (!['ArrowDown','ArrowLeft','ArrowRight','ArrowUp'].includes(event.key)) return;
+  if (event.target === $('answer') && ['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  if (event.repeat) return;
+  const reviewing = $('wordReview').open;
+  if (event.key === 'ArrowUp') play();
+  if (event.key === 'ArrowLeft') $(reviewing ? 'reviewPrevious' : 'previousWord').click();
+  if (event.key === 'ArrowRight') $(reviewing ? 'reviewNext' : 'nextWord').click();
+  if (event.key === 'ArrowDown' && !reviewing) $('hintButton').click();
+});
+const normalize = value => value.trim().toLowerCase().replace(/\s+/g, ' ');
+$('writing').onsubmit = event => {
+  event.preventDefault();
+  if (judged || mode === 'read') {
+    advance();
+    return;
+  }
+  const word = queue[position], answer = normalize($('answer').value);
+  const matches = [word.en, ...word.en.split('/')].some(form => normalize(form) === answer);
+  judged = true;
+  $('nextWord').disabled = false;
+  $('hintButton').disabled = true;
+  if (matches && !hints) correct++; else {
+    mistakes.add(word);
+    if (mode === 'hint') queue.splice(position + 4, 0, word);
+  }
+  $('writing').dataset.result = matches ? 'correct' : 'wrong';
+  const verdict = document.createElement('strong');
+  verdict.textContent = matches ? '✓ 拼写正确' : '✕ 拼写错误';
+  const spelling = document.createElement('b');
+  spelling.textContent = word.en;
+  const meaning = document.createElement('span');
+  meaning.textContent = word.zh;
+  $('feedback').replaceChildren(verdict, matches ? '' : '正确拼写　', spelling, meaning);
+  $('answer').readOnly = true;
+  $('action').textContent = '下一题'; $('action').focus();
+};
+function finish() {
+  clearTimeout(gapTimer);
+  remaining = null;
+  playback++; audio.pause(); $('session').hidden = true; $('result').hidden = false;
+  const done = Math.min(queue.length, position + Number(judged));
+  $('summary').textContent = mode === 'read' ? '已完成跟读 ' + done + ' 条' : '已作答 ' + (done - skipped) + ' 次，独立拼对 ' + correct + ' 次' + (skipped ? '，跳过 ' + skipped + ' 次' : '');
+  if (mode === 'listen') $('summary').textContent = '自由播放已结束';
+  $('errors').replaceChildren();
+  for (const word of mistakes) {
+    const item = document.createElement('li');
+    item.textContent = word.en + ' · ' + word.zh; $('errors').append(item);
+  }
+  $('retry').hidden = !mistakes.size;
+}
+$('back').onclick = finish;
+$('retry').onclick = () => begin([...mistakes], 'hint');
+$('reset').onclick = () => { $('result').hidden = true; $('setup').hidden = false; $('start').focus(); };
+</script>
+</html>
