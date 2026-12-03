@@ -455,10 +455,21 @@ $('writing').onsubmit = event => {
   const meaning = document.createElement('span');
   meaning.textContent = word.zh;
   $('feedback').replaceChildren(verdict, matches ? '' : '正确拼写　', spelling, meaning);
-  $('action').textContent = '下一题';
+  $('action').textContent = '下一词（Enter）';
 };
+$('answer').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  if (!event.repeat) $('writing').requestSubmit();
+});
 $('answer').addEventListener('beforeinput', event => {
-  if (judged) event.preventDefault();
+  if (event.isComposing) return;
+  if (event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph') {
+    if (!event.cancelable) return;
+    event.preventDefault();
+    $('writing').requestSubmit();
+  } else if (judged) event.preventDefault();
 });
 $('answer').addEventListener('input', () => {
   if (judged) $('answer').value = $('answer').defaultValue;
