@@ -77,7 +77,7 @@ progress{display:block;width:100%;height:6px;accent-color:var(--blue);margin:18p
 #feedback span{margin-left:12px;color:var(--ink)}
 #errors{max-height:38vh;overflow:auto;padding-left:24px}#errors li{padding:5px}#summary{font-size:21px}
 [hidden]{display:none!important}
-#practiceText span[hidden],#player #pause[hidden],#player #gapLabel[hidden]{display:inline-block!important;visibility:hidden}
+#practiceText span[hidden],#player #pause[hidden],#player #gapLabel[hidden],#player #repeatLabel[hidden]{display:inline-block!important;visibility:hidden}
 #practiceText span,#gapLabel{display:inline-block}
 #pause{min-width:7em}
 #playerState{min-width:5em;min-height:1lh}
@@ -167,7 +167,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-
 <button id="chooseAudio" hidden>选择 audio_split 文件夹</button>
 <input id="audioFolder" type="file" webkitdirectory multiple hidden>
 <div class="word-nav"><button id="previousWord">← 上一词</button><button id="replay">▶ 重播</button><button id="nextWord">下一词 →</button></div>
-<div id="playSettings" class="row"><div id="player" class="row" hidden><label><input id="continuous" type="checkbox"> 连续播放</label><button id="pause" hidden>暂停</button><label id="gapLabel" hidden>词间间隔 <input id="gap" type="number" min="0" step="0.5" value="3"> 秒</label><span id="playerState" role="status"></span></div></div>
+<div id="playSettings" class="row"><div id="player" class="row" hidden><label><input id="continuous" type="checkbox"> 连续播放</label><button id="pause" hidden>暂停</button><label id="repeatLabel" hidden>每词播放 <input id="repeatCount" type="number" min="1" step="1" value="1" required> 次</label><label id="gapLabel" hidden>播放间隔 <input id="gap" type="number" min="0" step="0.5" value="3"> 秒</label><span id="playerState" role="status"></span></div></div>
 <p id="shortcuts" class="shortcuts" hidden><span><kbd>←</kbd> 上一词</span><span><kbd>→</kbd> 下一词</span><span><kbd>↑</kbd> 重播</span><span><kbd>↓</kbd> 切换显隐</span></p>
 
 <form id="writing"><label id="answerLabel" for="answer">英文拼写</label><input id="answer" aria-label="英文拼写" placeholder="输入听到的英文" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -185,15 +185,27 @@ const $ = id => document.getElementById(id);
 const audio = new Audio();
 const modes = {test:'听写测试', read:'跟读记词'};
 let paused = false, gapTimer, remaining = null, deadline;
+let completedPlays = 0;
+function repeatCount() {
+  const input = $('repeatCount');
+  return input.validity.valid ? input.valueAsNumber : 1;
+}
+$('repeatCount').onchange = () => {
+  $('repeatCount').value = repeatCount();
+};
 function waitForNext() {
   clearTimeout(gapTimer);
   deadline = performance.now() + remaining;
-  gapTimer = setTimeout(advance, remaining);
-  $('playerState').textContent = '等待下一词';
+  gapTimer = setTimeout(() => {
+    if (completedPlays < repeatCount()) play();
+    else advance();
+  }, remaining);
+  $('playerState').textContent = '等待播放';
 }
 audio.onended = () => {
   if (!continuous() || $('session').hidden || !audio.ended) return;
-  if (position === queue.length - 1) { advance(); return; }
+  completedPlays++;
+  if (position === queue.length - 1 && completedPlays >= repeatCount()) { advance(); return; }
   remaining = ($('gap').value && $('gap').validity.valid ? $('gap').valueAsNumber : Number($('gap').defaultValue)) * 1000;
   if (!paused) waitForNext();
 };
@@ -226,8 +238,9 @@ $('continuous').onchange = () => {
   clearTimeout(gapTimer);
   remaining = null;
   paused = false;
-  $('gapLabel').hidden = $('pause').hidden = !continuous();
+  $('repeatLabel').hidden = $('gapLabel').hidden = $('pause').hidden = !continuous();
   $('playerState').textContent = '';
+  completedPlays = 0;
   if (continuous()) play();
 };
 let localAudio = new Map(), objectUrl;
@@ -267,7 +280,7 @@ function begin(words, selectedMode = $('settings').elements.mode.value) {
   paused = false;
   mode = selectedMode;
   $('continuous').checked = false;
-  $('gapLabel').hidden = $('pause').hidden = true;
+  $('repeatLabel').hidden = $('gapLabel').hidden = $('pause').hidden = true;
   $('playerState').textContent = '';
   queue = words.slice(); position = correct = 0; mistakes = new Set();
   $('setup').hidden = $('result').hidden = true;
@@ -337,6 +350,7 @@ for (const button of [$('replay'), $('action'), $('hintButton')]) {
 }
 $('speed').onchange = () => audio.playbackRate = Number($('speed').value);
 function showWord() {
+  completedPlays = 0;
   clearTimeout(gapTimer);
   remaining = null;
   const word = queue[position];
