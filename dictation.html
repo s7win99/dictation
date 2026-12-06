@@ -17,9 +17,9 @@ select,input[type=number]{background:#fff;border:1px solid var(--line);border-ra
 select,button{cursor:pointer}button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 18px}
 button:hover{border-color:#7996a3;background:#f1f6f7}
 section{background:#fffefa;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 16px 42px -32px #1e415466}
-#settings{display:grid;grid-template-columns:38% 62%}
+#settings{display:grid;grid-template-columns:30% 70%}
 aside{position:relative;overflow:hidden;background:linear-gradient(145deg,#daf3ff,#8ecbfb 75%);color:#153d60;padding:36px 38px;isolation:isolate}
-aside strong{display:block;font:normal 88px/1.13 Georgia,serif;font-variant-numeric:lining-nums}aside small{font-size:15px}
+aside strong{display:block;font:normal 64px/1.13 Georgia,serif;font-variant-numeric:lining-nums}aside small{font-size:15px}
 .record{position:absolute;z-index:-1;bottom:-104px;right:-73px;width:370px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 4px,#c6e2e726 5px,transparent 6px),conic-gradient(from 35deg,#245c94,#85bde9,#336d9e,#7fb5e4,#245c94);box-shadow:0 0 0 2px #417bae,0 14px 30px #3267a038}
 .record:after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,#8ecbfb 0 5%,#ffdb91 6% 55%,#edb468 57% 58%,#ffdb91 60%)}
 .controls,#session,#result{padding:36px 44px}
@@ -43,31 +43,46 @@ input[type=number]{width:5em;margin:0 5px}#topic{width:100%}
 .primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:650}.primary:hover{background:#185b96;color:white}
 #start{width:100%;margin-top:4px}.primary:disabled{opacity:.45;cursor:default}
 progress{display:block;width:100%;height:6px;accent-color:var(--blue);margin:18px 0 26px}
-#replay{background:#e0f3ff;border-color:#add5ee;color:#195c86}
-.practice-controls{display:grid;justify-items:start;gap:12px}
+#replay{background:var(--blue);border-color:var(--blue);color:white;font-weight:650;padding-inline:clamp(14px,3vw,32px)}
+.practice-controls{display:grid;justify-items:center;gap:12px}
 #readingDefault{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:var(--muted);font-size:14px}
 #readingDefault label{cursor:pointer}
 #readingDefault input{accent-color:var(--blue)}
 #practiceText h2{margin:16px 0 0}
 #practiceText p{margin:8px 0 0}
-#practice{width:100%}
-#practice{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#practiceMeaning{max-width:26em;font:600 clamp(22px,3vw,29px)/1.5 "Songti SC","Noto Serif CJK SC","SimSun",serif;color:#263e4b;text-wrap:pretty}
+#practiceIpa,#feedback [lang="en-GB"],#reviewIpa [lang="en-GB"]{display:inline-block;max-width:100%;margin:4px auto;padding:2px 14px;border-radius:8px;background:#dcecf6;color:#173f59;font:500 clamp(22px,3vw,30px)/1.55 "Segoe UI","Arial",sans-serif;overflow-wrap:anywhere}
+#result{max-width:48rem;margin-inline:auto}
+#result .row{flex-wrap:wrap}
+#result #errors{padding:0;list-style:none}
+#result #errors li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:480px){.word-nav button{padding-inline:9px}}
+#feedback summary,#reviewIpa summary{cursor:pointer;margin-top:8px}
+#practice{width:100%;padding:20px;background:#f3f7fa;border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+#practiceText{min-height:5rem;overflow-wrap:anywhere}
+#playSettings{justify-content:center;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+#practiceText h2{font-size:clamp(24px,5vw,38px)}
+#practice{display:flex;flex-direction:column;align-items:center;gap:12px}
 #practiceText{order:-1;width:100%}
 #practiceText h2,#practiceText p{position:relative}
-#practiceText [data-full]::before{content:attr(data-full);visibility:hidden;display:block}
-#practiceText [data-full]>span{position:absolute;inset:0}
 #hintButton:disabled{visibility:hidden}
 #writing{margin-top:22px}#answer{display:block;width:100%;margin:8px 0 18px;border:0;border-bottom:2px solid #849ba6;padding:12px 4px;background:transparent;font:26px/1.5 Georgia,"Microsoft YaHei",serif}
 #writing[data-result="correct"]{--signal:#176444;--wash:#e8f6ed}
 #writing[data-result="wrong"]{--signal:#a52c3c;--wash:#fff0ef}
 #writing[data-result] #answer{border-color:var(--signal)}
 #feedback{margin:0}
-#writing[data-result] #feedback{margin:-6px 0 18px;padding:14px 20px;background:var(--wash);color:var(--signal);border-left:5px solid var(--signal);border-radius:8px}
+#writing[data-result] #feedback{margin:-6px 0 18px;padding:14px 20px;background:var(--wash);color:var(--signal);border-radius:8px}
 #feedback strong{display:block;font-size:21px}
 #feedback b{font-size:20px;overflow-wrap:anywhere}
 #feedback span{margin-left:12px;color:var(--ink)}
 #errors{max-height:38vh;overflow:auto;padding-left:24px}#errors li{padding:5px}#summary{font-size:21px}
 [hidden]{display:none!important}
+#practiceText span[hidden],#player #pause[hidden],#player #gapLabel[hidden]{display:inline-block!important;visibility:hidden}
+#practiceText span,#gapLabel{display:inline-block}
+#pause{min-width:7em}
+#playerState{min-width:5em;min-height:1lh}
+#hintButton{min-height:44px;padding:6px 16px;font-size:14px;color:#365468;background:transparent;border-color:#c2d1da}
+#hintButton:hover{background:#e6eef3;border-color:#879faa}
 .shortcuts{display:flex;gap:20px;font-size:14px;color:var(--muted);margin:20px 0 0}
 kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-radius:5px;padding:1px 6px;color:var(--ink)}
 @media (max-width:999px){
@@ -98,12 +113,15 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-
   #session:has(#writing:not([hidden])){display:flex;flex-direction:column}
   #session:has(#writing:not([hidden])) header{order:-4}
   #session:has(#writing:not([hidden])) progress{order:-3;margin-bottom:12px}
-  #session:has(#writing:not([hidden])) .practice-controls{display:contents}
-  #session:has(#writing:not([hidden])) #replay{order:-2;align-self:flex-start}
+  #session:has(#writing:not([hidden])) .word-nav{order:-2}
   #writing{order:-1;margin:12px 0}
 }
 .word-nav{display:flex;gap:10px;margin-bottom:16px}
-#player{flex-wrap:wrap;margin-bottom:16px}
+#player{flex-wrap:wrap;justify-content:center}
+#session,#answer,#wordReview{text-align:center}
+#practice,#writing{width:min(100%,42rem);margin-inline:auto}
+#session .word-nav,#readingDefault,#player,#shortcuts,#wordReview .row{justify-content:center}
+#session header{text-align:start}
 @media(max-width:480px){.choices:has(input[name="mode"]){display:grid;grid-template-columns:1fr 1fr}}
 @media (hover:none) and (pointer:coarse){.shortcuts{display:none}}
 </style>
@@ -114,15 +132,14 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-
 #wordReview .row{flex-wrap:wrap;gap:8px;margin-top:14px}
 </style>
 <main>
-<div class="mast"><h1><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>雅思听力单词听写</h1><label>播放速度　<select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
+<div class="mast" id="mast"><h1><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>雅思听力单词听写</h1><label id="speedLabel">播放速度　<select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label></div>
 <section id="setup"><form id="settings">
 <aside><small>范围内可听写词条</small><strong id="available" aria-live="polite"></strong><div class="record" aria-hidden="true"></div></aside>
 <div class="controls"><h2>听写与练习</h2>
 <fieldset><legend>学习模式</legend><div class="choices">
 <label><input name="mode" type="radio" value="test" checked><span>听写测试</span></label>
 <label><input name="mode" type="radio" value="read"><span>跟读记词</span></label>
-<label><input name="mode" type="radio" value="hint"><span>提示拼写</span></label>
-<label><input name="mode" type="radio" value="listen"><span>自由播放</span></label></div></fieldset>
+</div></fieldset>
 <fieldset><legend>词汇范围</legend><div class="choices">
 <label><input type="radio" name="scope" value="pages" checked><span>按页码</span></label>
 <label><input type="radio" name="scope" value="topic"><span>按章节</span></label></div>
@@ -137,26 +154,28 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-
 </div></fieldset>
 <button class="primary" id="start">开始听写　→</button></div></form></section>
 <section id="session" hidden><header><strong id="progressLabel"></strong><button id="back">结束本轮</button></header><progress id="progress"></progress>
+<div id="practice" hidden><div id="practiceText"><h2><span id="practiceWord"></span></h2><p id="ipaRow"><span id="practiceIpa" lang="en-GB" hidden></span></p><p><span id="practiceMeaning"></span></p></div></div>
 <div id="readingDefault" role="group" aria-labelledby="readingDefaultLabel" hidden>
 <strong id="readingDefaultLabel">每个新词默认显示</strong>
 <label><input type="checkbox" id="showEnglish"> 英文</label>
+<label id="ipaOption"><input type="checkbox" id="showIpa"> 英式音标</label>
 <label><input type="checkbox" id="showMeaning"> 中文释义</label>
+<button id="hintButton" type="button" aria-controls="practiceText" aria-pressed="false">切换显隐</button>
 </div>
 <p id="audioStatus" role="status"></p>
-<div id="player" class="row" hidden><button id="pause">暂停</button><label>词间间隔 <input id="gap" type="number" min="0" step="0.5" value="5"> 秒</label><span id="playerState" role="status"></span></div>
+
 <button id="chooseAudio" hidden>选择 audio_split 文件夹</button>
 <input id="audioFolder" type="file" webkitdirectory multiple hidden>
-<div class="word-nav"><button id="previousWord">← 上一个词</button><button id="nextWord">下一个词 →</button></div>
-<div class="practice-controls"><button id="replay">▶ 重播音频</button>
-<div id="practice" hidden><button id="hintButton"></button><div id="practiceText"><h2><span id="practiceWord"></span></h2><p><span id="practiceMeaning"></span></p></div></div></div>
-<p id="shortcuts" class="shortcuts" hidden><span><kbd>←</kbd> 上一词</span><span><kbd>→</kbd> 下一词</span><span><kbd>↑</kbd> 重播</span><span><kbd>↓</kbd> <span id="downHint"></span></span><span><kbd>Enter</kbd> <span id="enterHint"></span></span></p>
+<div class="word-nav"><button id="previousWord">← 上一词</button><button id="replay">▶ 重播</button><button id="nextWord">下一词 →</button></div>
+<div id="playSettings" class="row"><div id="player" class="row" hidden><label><input id="continuous" type="checkbox"> 连续播放</label><button id="pause" hidden>暂停</button><label id="gapLabel" hidden>词间间隔 <input id="gap" type="number" min="0" step="0.5" value="3"> 秒</label><span id="playerState" role="status"></span></div></div>
+<p id="shortcuts" class="shortcuts" hidden><span><kbd>←</kbd> 上一词</span><span><kbd>→</kbd> 下一词</span><span><kbd>↑</kbd> 重播</span><span><kbd>↓</kbd> 切换显隐</span></p>
 
 <form id="writing"><label id="answerLabel" for="answer">英文拼写</label><input id="answer" aria-label="英文拼写" placeholder="输入听到的英文" autocomplete="off" autocapitalize="none" spellcheck="false">
 <div id="feedback" role="status" aria-atomic="true"></div>
 <button class="primary" id="action">提交答案</button></form></section>
 <section id="result" hidden><h2>本轮结果</h2><p id="summary"></p><ul id="errors"></ul><div class="row"><button id="retry" class="primary">重新听写错词</button><button id="reset">重新选择范围</button></div></section>
 <dialog id="wordReview" aria-labelledby="reviewTitle"><strong id="reviewTitle"></strong>
-<h2 id="reviewEnglish"></h2><p id="reviewMeaning"></p><p id="reviewStatus" role="status"></p>
+<h2 id="reviewEnglish"></h2><p id="reviewMeaning"></p><div id="reviewIpa"></div><p id="reviewStatus" role="status"></p>
 <button id="reviewReplay">▶ 重播音频</button>
 <div class="row"><button id="reviewPrevious">← 上一个词</button><button id="reviewNext">下一个词 →</button><button class="primary" id="resume">返回当前词</button></div></dialog>
 </main>
@@ -164,7 +183,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;background:#fff;border-
 <script>
 const $ = id => document.getElementById(id);
 const audio = new Audio();
-const modes = {test:'听写测试', read:'跟读记词', hint:'提示拼写',listen:'自由播放'};
+const modes = {test:'听写测试', read:'跟读记词'};
 let paused = false, gapTimer, remaining = null, deadline;
 function waitForNext() {
   clearTimeout(gapTimer);
@@ -173,9 +192,9 @@ function waitForNext() {
   $('playerState').textContent = '等待下一词';
 }
 audio.onended = () => {
-  if (mode !== 'listen' || $('session').hidden || !audio.ended) return;
+  if (!continuous() || $('session').hidden || !audio.ended) return;
   if (position === queue.length - 1) { advance(); return; }
-  remaining = ($('gap').value && $('gap').validity.valid ? $('gap').valueAsNumber : 5) * 1000;
+  remaining = ($('gap').value && $('gap').validity.valid ? $('gap').valueAsNumber : Number($('gap').defaultValue)) * 1000;
   if (!paused) waitForNext();
 };
 $('gap').oninput = () => {
@@ -184,7 +203,7 @@ $('gap').oninput = () => {
   if (!paused) waitForNext();
 };
 $('gap').onchange = () => {
-  if (!$('gap').value || !$('gap').validity.valid) $('gap').value = 5;
+  if (!$('gap').value || !$('gap').validity.valid) $('gap').value = $('gap').defaultValue;
   $('gap').oninput();
 };
 $('pause').onclick = () => {
@@ -199,7 +218,18 @@ $('pause').onclick = () => {
   } else if (remaining !== null) waitForNext();
   else play(false);
 };
-let mode, hints, skipped;
+let mode;
+function continuous() {
+  return mode === 'read' && $('continuous').checked;
+}
+$('continuous').onchange = () => {
+  clearTimeout(gapTimer);
+  remaining = null;
+  paused = false;
+  $('gapLabel').hidden = $('pause').hidden = !continuous();
+  $('playerState').textContent = '';
+  if (continuous()) play();
+};
 let localAudio = new Map(), objectUrl;
 let queue = [], position = 0, judged, mistakes, correct, playback = 0;
 for (const name of new Set(vocabulary.map(word => word.topic))) $('topic').add(new Option(name.replace(/^\d+_/, ''), name));
@@ -236,9 +266,12 @@ $('settings').onsubmit = event => {
 function begin(words, selectedMode = $('settings').elements.mode.value) {
   paused = false;
   mode = selectedMode;
-  skipped = 0;
+  $('continuous').checked = false;
+  $('gapLabel').hidden = $('pause').hidden = true;
+  $('playerState').textContent = '';
   queue = words.slice(); position = correct = 0; mistakes = new Set();
   $('setup').hidden = $('result').hidden = true;
+  $('playSettings').prepend($('speedLabel'));
   $('session').hidden = false;
   showWord();
 }
@@ -248,7 +281,7 @@ async function play(restart = true) {
   const status = $(reviewing ? 'reviewStatus' : 'audioStatus');
   status.textContent = '';
   $('chooseAudio').hidden = true;
-  if (mode === 'listen') {
+  if (continuous()) {
     clearTimeout(gapTimer);
     remaining = null;
     paused = false;
@@ -259,13 +292,13 @@ async function play(restart = true) {
   audio.playbackRate = Number($('speed').value);
   try { await audio.play(); } catch (error) {
     if (request !== playback) return;
-    if (mode === 'listen') {
+    if (continuous()) {
       paused = true;
       $('pause').textContent = '继续播放';
       $('playerState').textContent = '';
     }
     if (error.name === 'NotAllowedError') {
-      status.textContent = '浏览器限制了播放，请点击「重播音频」。';
+      status.textContent = '浏览器限制了播放，请点击「重播」。';
     } else if (reviewing) {
       status.textContent = '无法播放这段录音，请检查本地音频。';
     } else {
@@ -309,96 +342,69 @@ function showWord() {
   const word = queue[position];
   $('previousWord').disabled = position === 0;
   judged = false;
-  $('progressLabel').textContent = modes[mode] + '　' + (position + 1) + ' / ' + queue.length;
+  $('progressLabel').textContent = modes[mode] + ' · ' + word.topic.replace(/^\d+_/, '') + '　' + (position + 1) + ' / ' + queue.length;
   $('progress').max = queue.length; $('progress').value = position + 1;
   $('feedback').textContent = $('answer').value = '';
   delete $('writing').dataset.result;
   const reading = mode === 'read';
-  const listening = mode === 'listen';
-  $('player').hidden = !listening;
-  $('hintButton').hidden = listening;
-  $('readingDefault').hidden = !reading;
-  hints = 0;
-  $('practice').hidden = mode === 'test';
-  $('shortcuts').hidden = mode === 'test' || listening;
-  $('nextWord').disabled = mode === 'test';
-  $('downHint').textContent = reading ? '切换显隐' : '中文 / 字母提示';
-  $('enterHint').textContent = reading ? '下一词' : '提交 / 继续';
-  $('writing').hidden = reading || listening;
-  $('answer').hidden = $('answerLabel').hidden = reading;
-  $('practiceWord').parentElement.dataset.full = word.en;
-  $('practiceMeaning').parentElement.dataset.full = word.zh;
-  $('practiceWord').textContent = reading || listening ? word.en : '';
-  $('practiceMeaning').textContent = reading || listening ? word.zh : '';
-  $('hintButton').disabled = false;
-  if (reading) showReadingText();
-  else {
-    $('practiceWord').hidden = $('practiceMeaning').hidden = false;
-    $('hintButton').textContent = '看中文提示';
+  $('player').hidden = $('readingDefault').hidden = $('practice').hidden = $('shortcuts').hidden = !reading;
+  $('nextWord').disabled = !reading;
+  $('writing').hidden = reading;
+  if (reading) {
+    $('practiceWord').textContent = word.en;
+    $('ipaOption').hidden = $('ipaRow').hidden = !word.ipa;
+    $('practiceIpa').textContent = word.ipa || '';
+    $('practiceMeaning').textContent = word.zh;
+    showReadingText();
   }
-  $('action').textContent = reading ? '下一个词' : '提交答案';
+  $('action').textContent = '提交答案';
   loadRecording(word);
-  if (!listening || !paused) play();
+  if (!continuous() || !paused) play();
   const target = reading ? $('nextWord') : $('answer');
-  if (!listening && document.activeElement !== target) target.focus();
+  if ((!reading || document.activeElement === document.body || $('setup').contains(document.activeElement)) && document.activeElement !== target) target.focus();
 }
+let temporaryReadingText = false;
 function showReadingText(temporary = false) {
+  temporaryReadingText = temporary;
   const english = $('showEnglish').checked, meaning = $('showMeaning').checked;
-  const revealBoth = !(english && meaning);
-  $('practiceWord').hidden = !(temporary ? revealBoth : english);
-  $('practiceMeaning').hidden = !(temporary ? revealBoth : meaning);
-  $('hintButton').textContent = temporary ? '恢复默认显示' : revealBoth ? '显示英文和释义' : '隐藏英文和释义';
+  const ipa = $('showIpa').checked;
+  const revealAll = !(english && meaning && ($('ipaRow').hidden || ipa));
+  $('practiceWord').hidden = !(temporary ? revealAll : english);
+  $('practiceIpa').hidden = !(temporary ? revealAll : ipa);
+  $('practiceMeaning').hidden = !(temporary ? revealAll : meaning);
+  $('hintButton').setAttribute('aria-pressed', String(temporary));
 }
 $('readingDefault').onchange = () => showReadingText();
-$('hintButton').onclick = () => {
-  const word = queue[position];
-  if (mode === 'read') {
-    const atDefault = $('practiceWord').hidden !== $('showEnglish').checked &&
-      $('practiceMeaning').hidden !== $('showMeaning').checked;
-    showReadingText(atDefault);
-    return;
-  }
-  if (hints) revealLetter();
-  else {
-    hints++;
-    $('practiceMeaning').textContent = word.zh;
-    $('hintButton').textContent = '显示首字母';
-  }
-  $('answer').focus();
-};
-function revealLetter() {
-  const word = queue[position];
-  const prefix = $('practiceWord').textContent;
-  if (prefix === word.en || judged) return;
-  const next = word.en.slice(prefix.length).match(/^[^a-z]*[a-z]/i);
-  $('practiceWord').textContent = next ? prefix + next[0] : word.en;
-  const full = $('practiceWord').textContent === word.en;
-  hints++;
-  $('practiceMeaning').textContent = word.zh;
-  $('hintButton').textContent = '再显示一个字母';
-  $('hintButton').disabled = full;
-}
+$('hintButton').onclick = () => showReadingText(!temporaryReadingText);
 function advance() {
   if (++position === queue.length) finish(); else showWord();
 }
-function nextPracticeWord() {
-  if (mode === 'hint' && !judged) skipped++;
-  advance();
-}
-$('nextWord').onclick = nextPracticeWord;
+$('nextWord').onclick = advance;
 let reviewIndex;
+function pronunciationDetails(word) {
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = '英式音标';
+  const ipa = document.createElement('div');
+  ipa.lang = 'en-GB';
+  ipa.textContent = word.ipa;
+  details.append(summary, ipa);
+  return details;
+}
 function reviewWord(index) {
   reviewIndex = index;
   const word = queue[index];
   $('reviewTitle').textContent = '回看　第 ' + (index + 1) + ' / ' + queue.length + ' 词';
   $('reviewEnglish').textContent = word.en;
   $('reviewMeaning').textContent = word.zh;
+  $('reviewIpa').replaceChildren();
+  if (word.ipa) $('reviewIpa').append(pronunciationDetails(word));
   $('reviewPrevious').disabled = index === 0;
   loadRecording(word);
   play();
 }
 $('previousWord').onclick = () => {
-  if (mode === 'read' || mode === 'listen') {
+  if (mode === 'read') {
     position--;
     showWord();
     return;
@@ -418,8 +424,13 @@ $('wordReview').onclose = () => {
   play();
 };
 document.addEventListener('keydown', event => {
-  if ($('session').hidden || mode === 'test' || mode === 'listen' || event.defaultPrevented || event.isComposing ||
-      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('select')) return;
+  if ($('session').hidden || mode === 'test' || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('select,input')) return;
+  if (event.key === 'Enter' && !event.target.closest('button,label') && !event.repeat) {
+    event.preventDefault();
+    advance();
+    return;
+  }
   if (!['ArrowDown','ArrowLeft','ArrowRight','ArrowUp'].includes(event.key)) return;
   if (event.target === $('answer') && ['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
@@ -442,11 +453,7 @@ $('writing').onsubmit = event => {
   judged = true;
   $('answer').defaultValue = $('answer').value;
   $('nextWord').disabled = false;
-  $('hintButton').disabled = true;
-  if (matches && !hints) correct++; else {
-    mistakes.add(word);
-    if (mode === 'hint') queue.splice(position + 4, 0, word);
-  }
+  if (matches) correct++; else mistakes.add(word);
   $('writing').dataset.result = matches ? 'correct' : 'wrong';
   const verdict = document.createElement('strong');
   verdict.textContent = matches ? '✓ 拼写正确' : '✕ 拼写错误';
@@ -455,6 +462,7 @@ $('writing').onsubmit = event => {
   const meaning = document.createElement('span');
   meaning.textContent = word.zh;
   $('feedback').replaceChildren(verdict, matches ? '' : '正确拼写　', spelling, meaning);
+  if (word.ipa) $('feedback').append(pronunciationDetails(word));
   $('action').textContent = '下一词（Enter）';
 };
 $('answer').addEventListener('keydown', event => {
@@ -479,17 +487,22 @@ function finish() {
   remaining = null;
   playback++; audio.pause(); $('session').hidden = true; $('result').hidden = false;
   const done = Math.min(queue.length, position + Number(judged));
-  $('summary').textContent = mode === 'read' ? '已完成跟读 ' + done + ' 条' : '已作答 ' + (done - skipped) + ' 次，独立拼对 ' + correct + ' 次' + (skipped ? '，跳过 ' + skipped + ' 次' : '');
-  if (mode === 'listen') $('summary').textContent = '自由播放已结束';
+  $('summary').textContent = mode === 'read' ? '已完成跟读 ' + done + ' 条' : '答对 ' + correct + ' / ' + done + ' 词';
   $('errors').replaceChildren();
   for (const word of mistakes) {
     const item = document.createElement('li');
-    item.textContent = word.en + ' · ' + word.zh; $('errors').append(item);
+    const spelling = document.createElement('strong');
+    spelling.textContent = word.en;
+    const meaning = document.createElement('span');
+    meaning.textContent = word.zh;
+    item.append(spelling, meaning);
+    $('errors').append(item);
   }
   $('retry').hidden = !mistakes.size;
+  $('retry').textContent = '重练这 ' + mistakes.size + ' 个错词';
 }
 $('back').onclick = finish;
-$('retry').onclick = () => begin([...mistakes], 'hint');
-$('reset').onclick = () => { $('result').hidden = true; $('setup').hidden = false; $('start').focus(); };
+$('retry').onclick = () => begin([...mistakes], 'test');
+$('reset').onclick = () => { $('mast').append($('speedLabel')); $('result').hidden = true; $('setup').hidden = false; $('start').focus(); };
 </script>
 </html>
